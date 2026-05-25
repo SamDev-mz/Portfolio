@@ -1,26 +1,512 @@
-@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap");
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss";
+@source "../components/**/*.{js,ts,jsx,tsx}";
+@source "../app/**/*.{js,ts,jsx,tsx}";
+@source "../data/**/*.{js,ts,jsx,tsx}";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --font-display: 'Bricolage Grotesque', sans-serif;
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Custom variables */
+  --color-surface: var(--surface);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-mint: var(--accent-mint);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #070709;
+  --foreground: #ececec;
+  --card: #13131a;
+  --card-foreground: #ececec;
+  --popover: #13131a;
+  --popover-foreground: #ececec;
+  --primary: #00c8f0;
+  --primary-foreground: #070709;
+  --secondary: #0e0e12;
+  --secondary-foreground: #ececec;
+  --muted: #8888a0;
+  --muted-foreground: #8888a0;
+  --accent: #18181f;
+  --accent-foreground: #ececec;
+  --destructive: #ff4d4d;
+  --destructive-foreground: #ececec;
+  --border: rgba(255, 255, 255, 0.06);
+  --input: rgba(255, 255, 255, 0.06);
+  --ring: #00c8f0;
+  --radius: 0.6rem;
+
+  --bg: #070709;
+  --surface: #0e0e12;
+  --card-hover: #18181f;
+  --border-hover: rgba(255, 255, 255, 0.12);
+  --blue: #00c8f0;
+  --purple: #8b6eff;
+  --mint: #00e5b0;
+  --gold: #f5c842;
+  --text: #ececec;
+  --faint: #3a3a52;
+}
+
+.dark {
+  --background: #070709;
+  --foreground: #ececec;
+  --card: #13131a;
+  --card-foreground: #ececec;
+  --popover: #13131a;
+  --popover-foreground: #ececec;
+  --primary: #00c8f0;
+  --primary-foreground: #070709;
+  --secondary: #0e0e12;
+  --secondary-foreground: #ececec;
+  --muted: #8888a0;
+  --muted-foreground: #8888a0;
+  --accent: #18181f;
+  --accent-foreground: #ececec;
+  --destructive: #ff4d4d;
+  --destructive-foreground: #ececec;
+  --border: rgba(255, 255, 255, 0.06);
+  --input: rgba(255, 255, 255, 0.06);
+  --ring: #00c8f0;
+}
+
+/* Menggunakan @layer base agar reset CSS tidak bertabrakan dengan class utilitas Tailwind */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Mengembalikan jarak vertikal antar-seksi halaman agar tidak terlalu mepet */
+  section,
+  .section-padding {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  @media (max-width: 768px) {
+
+    section,
+    .section-padding {
+      padding-top: 60px;
+      padding-bottom: 60px;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--faint);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blue);
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(0, 200, 240, 0.18);
+  color: var(--blue);
+}
+
+/* ─── Noise overlay ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── Dot grid bg ─── */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ─── Typography ─── */
+.font-display {
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.font-mono {
+  font-family: 'DM Mono', monospace;
+}
+
+/* ─── Gradient text ─── */
+.grad-blue {
+  background: linear-gradient(135deg, #00c8f0, #8b6eff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.grad-mint {
+  background: linear-gradient(135deg, #00e5b0, #00c8f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.grad-purple {
+  background: linear-gradient(135deg, #8b6eff, #e060ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glass ─── */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+/* ─── Glow helpers ─── */
+.glow-b {
+  box-shadow: 0 0 40px rgba(0, 200, 240, 0.12);
+}
+
+.glow-p {
+  box-shadow: 0 0 40px rgba(139, 110, 255, 0.12);
+}
+
+.glow-m {
+  box-shadow: 0 0 40px rgba(0, 229, 176, 0.12);
+}
+
+/* ─── Card lift ─── */
+.card-lift {
+  transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 200, 240, 0.25);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 200, 240, 0.1), 0 0 30px rgba(0, 200, 240, 0.06);
+}
+
+/* ─── Skill node ─── */
+.skill-node {
+  position: relative;
+  transition: all 0.25s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.skill-node::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(0, 200, 240, 0.08), rgba(139, 110, 255, 0.08));
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.skill-node:hover::before {
+  opacity: 1;
+}
+
+.skill-node:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: rgba(0, 200, 240, 0.35);
+  color: #00c8f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 16px rgba(0, 200, 240, 0.1);
+}
+
+/* ─── Timeline ─── */
+.tl-line {
+  background: linear-gradient(to bottom, var(--blue), var(--purple), transparent);
+}
+
+/* ─── Project card ─── */
+.proj-card {
+  transition: all 0.35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.proj-card:hover {
+  transform: translateY(-8px);
+}
+
+.proj-card .proj-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.proj-card:hover .proj-overlay {
+  opacity: 1;
+}
+
+.proj-card .proj-img {
+  transition: transform 0.5s ease;
+}
+
+.proj-card:hover .proj-img {
+  transform: scale(1.06);
+}
+
+/* ─── Scan line ─── */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 200, 240, 0.06), transparent);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* ─── Typing cursor ─── */
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1
+  }
+
+  50% {
+    opacity: 0
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* ─── Orbit ─── */
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(80px) rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg) translateX(80px) rotate(-360deg);
+  }
+}
+
+.orbit-1 {
+  animation: orbit 12s linear infinite;
+}
+
+.orbit-2 {
+  animation: orbit 18s linear infinite reverse;
+}
+
+.orbit-3 {
+  animation: orbit 25s linear infinite;
+}
+
+/* ─── Float ─── */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.float-slow {
+  animation: float 8s ease-in-out infinite;
+}
+
+/* ─── Pulse glow ─── */
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(0, 200, 240, 0.15);
+  }
+
+  50% {
+    box-shadow: 0 0 50px rgba(0, 200, 240, 0.35);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* ─── Section label ─── */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--blue);
+}
+
+/* ─── Magnetic button ─── */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: var(--blue);
+  color: #000;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 40px rgba(0, 200, 240, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-primary:hover::after {
+  opacity: 1;
+}
+
+/* ─── Progress bar ─── */
+.progress-bar {
+  height: 3px;
+  background: var(--faint);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.progress-fill.active {
+  transform: scaleX(1);
+}
+
+/* ─── Cert card shimmer ─── */
+@keyframes shimmer {
+  from {
+    background-position: -200% center;
+  }
+
+  to {
+    background-position: 200% center;
+  }
+}
+
+.cert-shimmer {
+  background: linear-gradient(90deg, transparent 30%, rgba(255, 255, 255, 0.04) 50%, transparent 70%);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ─── Responsive ─── */
+.section-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .section-wrap {
+    padding: 0 1.25rem;
+  }
 }
